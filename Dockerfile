@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libicu-dev \
     libjpeg-dev \
     libjpeg62-turbo-dev \
+    libonig-dev \
     libpng-dev \
     libpq-dev \
     libwebp-dev \
@@ -29,7 +30,7 @@ ADD https://letsencrypt.org/certs/gen-y/int-ye2.pem /usr/local/share/ca-certific
 RUN update-ca-certificates
 
 RUN docker-php-ext-configure gd --enable-gd --with-webp --with-jpeg --with-xpm --with-freetype \
-    && docker-php-ext-install exif gd intl pcntl pgsql pdo_pgsql zip
+    && docker-php-ext-install exif gd intl mbstring pcntl pgsql pdo_pgsql zip
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 RUN echo 'date.timezone="Europe/Berlin"' > /usr/local/etc/php/conf.d/timezone.ini \
